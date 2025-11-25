@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NXT/LVL | Gen Z Streetwear</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'neon-lime': '#ccff00',
+                        'neon-pink': '#ff0099',
+                        'void-black': '#050505',
+                        'off-white': '#f0f0f0'
+                    },
+                    fontFamily: {
+                        'display': ['Syne', 'sans-serif'],
+                        'body': ['Space Grotesk', 'sans-serif']
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'marquee': 'marquee 15s linear infinite',
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Brutalist Utilities */
+        body {
+            background-color: #050505;
+            color: #f0f0f0;
+            overflow-x: hidden;
+        }
+        
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .text-stroke {
+            -webkit-text-stroke: 1px #ccff00;
+            color: transparent;
+        }
+
+        .text-stroke-white {
+            -webkit-text-stroke: 1px white;
+            color: transparent;
+        }
+
+        /* Glitch Effect Hover */
+        .glitch-hover:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: #ccff00;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        .noise-bg {
+            position: relative;
+        }
+        .noise-bg::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAACklEQVQoU2NkIAwAAAwAAxvG1x0AAAAASUVORK5CYII=');
+            opacity: 0.05;
+            pointer-events: none;
+            z-index: 50;
+        }
+    </style>
+</head>
+<body class="font-body antialiased noise-bg">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 mix-blend-difference px-4 py-4 flex justify-between items-center">
+        <div class="text-2xl font-display font-extrabold tracking-tighter text-white uppercase">
+            NXT<span class="text-neon-lime">/</span>LVL
+        </div>
+        <div class="flex gap-4 items-center">
+            <button class="text-white text-xl hover:text-neon-lime transition"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <div class="relative cursor-pointer" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping text-white text-xl hover:text-neon-lime transition"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-neon-pink text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full border border-black hidden">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN APP CONTAINER -->
+    <div id="app-container" class="relative min-h-screen pb-20">
+        
+        <!-- VIEW: HOME -->
+        <div id="view-home">
+            
+            <!-- Hero Section (Video Loop Style) -->
+            <header class="relative h-[85vh] w-full overflow-hidden flex flex-col justify-end pb-12 border-b border-neutral-800">
+                <!-- Background simulating video -->
+                <div class="absolute inset-0 z-0">
+                    <img src="https://images.unsplash.com/photo-1523396896302-804d7d4c8727?q=80&w=1965&auto=format&fit=crop" class="w-full h-full object-cover opacity-60" alt="Streetwear Model">
+                    <div class="absolute inset-0 bg-gradient-to-t from-void-black via-transparent to-transparent"></div>
+                    <!-- Video Grain/Scanlines -->
+                    <div class="absolute inset-0 bg-[linear-gradient(rgba(18,16,16,0)_50%,rgba(0,0,0,0.25)_50%),linear-gradient(90deg,rgba(255,0,0,0.06),rgba(0,255,0,0.02),rgba(0,0,255,0.06))] z-10 bg-[length:100%_2px,3px_100%] pointer-events-none"></div>
+                </div>
+
+                <!-- Hero Content -->
+                <div class="relative z-20 px-4">
+                    <div class="inline-flex items-center gap-2 bg-red-600 px-3 py-1 rounded-full mb-4">
+                        <div class="w-2 h-2 bg-white rounded-full animate-pulse-fast"></div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-white">Drop 004 Live</span>
+                    </div>
+                    <h1 class="font-display font-black text-6xl md:text-8xl leading-[0.85] uppercase text-white mb-4">
+                        Wear <br> <span class="text-stroke">The Noise</span>
+                    </h1>
+                    <p class="text-sm md:text-lg text-gray-300 max-w-xs mb-6 font-light">
+                        Hyper-visual streetwear for the digital apocalypse. Limited runs only.
+                    </p>
+                    <button onclick="scrollToProducts()" class="bg-neon-lime text-black font-display font-bold uppercase text-lg px-8 py-4 w-full md:w-auto hover:bg-white transition-colors border-2 border-transparent hover:border-neon-lime">
+                        Shop The Drop
+                    </button>
+                </div>
+
+                <!-- Side Social Interactions (TikTok style) -->
+                <div class="absolute right-4 bottom-24 z-20 flex flex-col gap-6 items-center">
+                    <div class="flex flex-col items-center gap-1">
+                        <div class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 hover:scale-110 transition">
+                            <i class="fa-solid fa-heart text-neon-pink"></i>
+                        </div>
+                        <span class="text-xs font-bold">12.4k</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <div class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 hover:scale-110 transition">
+                            <i class="fa-solid fa-share text-white"></i>
+                        </div>
+                        <span class="text-xs font-bold">Share</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrolling Marquee -->
+            <div class="bg-neon-pink py-3 overflow-hidden border-y border-black transform -rotate-1 z-30 relative">
+                <div class="whitespace-nowrap animate-marquee flex gap-8">
+                    <span class="text-black font-display font-bold text-xl uppercase">★ Worldwide Shipping ★ New Arrivals ★ Klarna Available ★ Limited Stock ★ Worldwide Shipping ★</span>
+                    <span class="text-black font-display font-bold text-xl uppercase">★ Worldwide Shipping ★ New Arrivals ★ Klarna Available ★ Limited Stock ★ Worldwide Shipping ★</span>
+                </div>
+            </div>
+
+            <!-- Categories / Filters -->
+            <div class="py-8 px-4 overflow-x-auto hide-scrollbar sticky top-[60px] z-40 bg-void-black/90 backdrop-blur-sm border-b border-neutral-800">
+                <div class="flex gap-3">
+                    <button class="px-6 py-2 bg-white text-black font-bold uppercase rounded-full text-sm whitespace-nowrap hover:bg-neon-lime transition">All</button>
+                    <button class="px-6 py-2 border border-neutral-700 text-white hover:border-neon-lime hover:text-neon-lime font-bold uppercase rounded-full text-sm whitespace-nowrap transition">Tops</button>
+                    <button class="px-6 py-2 border border-neutral-700 text-white hover:border-neon-lime hover:text-neon-lime font-bold uppercase rounded-full text-sm whitespace-nowrap transition">Bottoms</button>
+                    <button class="px-6 py-2 border border-neutral-700 text-white hover:border-neon-lime hover:text-neon-lime font-bold uppercase rounded-full text-sm whitespace-nowrap transition">Accessories</button>
+                    <button class="px-6 py-2 border border-neutral-700 text-white hover:border-neon-lime hover:text-neon-lime font-bold uppercase rounded-full text-sm whitespace-nowrap transition">Cyber</button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <section id="products" class="px-2 py-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-4" id="product-grid">
+                    <!-- Products injected via JS -->
+                </div>
+            </section>
+
+            <!-- Social Proof / UGC Section -->
+            <section class="py-12 bg-neutral-900 border-t border-neutral-800 mt-8">
+                <div class="px-4 mb-6 flex justify-between items-end">
+                    <div>
+                        <h2 class="font-display font-black text-3xl uppercase text-white">Seen On You</h2>
+                        <p class="text-neutral-400 text-sm mt-1">Tag @NXTLVL to be featured</p>
+                    </div>
+                    <button class="text-neon-lime text-sm font-bold uppercase hover:underline">View All</button>
+                </div>
+                
+                <!-- Horizontal Feed -->
+                <div class="overflow-x-auto hide-scrollbar pl-4 flex gap-4 pb-4">
+                    <!-- UGC Item 1 -->
+                    <div class="min-w-[200px] h-[300px] relative rounded-lg overflow-hidden group cursor-pointer border border-neutral-800">
+                        <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="UGC">
+                        <div class="absolute bottom-2 left-2 flex items-center gap-2">
+                            <div class="w-6 h-6 rounded-full bg-neon-lime overflow-hidden">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-bold bg-black/50 px-2 py-1 rounded backdrop-blur text-white">@jess_x</span>
+                        </div>
+                        <div class="absolute top-2 right-2">
+                             <i class="fa-brands fa-instagram text-white text-xl drop-shadow-lg"></i>
+                        </div>
+                    </div>
+
+                    <!-- UGC Item 2 -->
+                    <div class="min-w-[200px] h-[300px] relative rounded-lg overflow-hidden group cursor-pointer border border-neutral-800">
+                        <img src="https://images.unsplash.com/photo-1616144425970-0bb3eb3446d9?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="UGC">
+                        <div class="absolute bottom-2 left-2 flex items-center gap-2">
+                            <div class="w-6 h-6 rounded-full bg-neon-pink overflow-hidden">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-bold bg-black/50 px-2 py-1 rounded backdrop-blur text-white">@kyle_drps</span>
+                        </div>
+                        <div class="absolute top-2 right-2">
+                             <i class="fa-brands fa-tiktok text-white text-xl drop-shadow-lg"></i>
+                        </div>
+                    </div>
+
+                     <!-- UGC Item 3 -->
+                     <div class="min-w-[200px] h-[300px] relative rounded-lg overflow-hidden group cursor-pointer border border-neutral-800">
+                        <img src="https://images.unsplash.com/photo-1595341888016-a392ef81b7de?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="UGC">
+                        <div class="absolute bottom-2 left-2 flex items-center gap-2">
+                            <div class="w-6 h-6 rounded-full bg-white overflow-hidden">
+                                <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-full h-full object-cover">
+                            </div>
+                            <span class="text-xs font-bold bg-black/50 px-2 py-1 rounded backdrop-blur text-white">@mira_cyber</span>
+                        </div>
+                        <div class="absolute top-2 right-2">
+                             <i class="fa-brands fa-tiktok text-white text-xl drop-shadow-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="bg-neon-lime text-black py-12 px-4 mt-12">
+                <h1 class="font-display font-black text-5xl uppercase mb-6">NXT/LVL</h1>
+                <div class="grid grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <h4 class="font-bold uppercase mb-2">Shop</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>New In</li>
+                            <li>Clothing</li>
+                            <li>Accessories</li>
+                            <li>Sale</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold uppercase mb-2">Support</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>FAQ</li>
+                            <li>Shipping</li>
+                            <li>Returns</li>
+                            <li>Contact</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="text-xs font-bold uppercase tracking-wider border-t border-black pt-4 flex justify-between">
+                    <span>© 2025 NXT/LVL</span>
+                    <div class="flex gap-4">
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-tiktok"></i>
+                        <i class="fa-brands fa-discord"></i>
+                    </div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- VIEW: PRODUCT DETAILS (Hidden by default) -->
+        <div id="view-product" class="fixed inset-0 bg-void-black z-[60] transform translate-x-full transition-transform duration-300 overflow-y-auto hide-scrollbar">
+            
+            <!-- Top Nav for Product View -->
+            <div class="absolute top-0 left-0 w-full p-4 flex justify-between items-center z-20 mix-blend-difference">
+                <button onclick="closeProduct()" class="text-white text-lg font-bold uppercase flex items-center gap-2 group">
+                    <i class="fa-solid fa-arrow-left group-hover:-translate-x-1 transition"></i> Back
+                </button>
+                <div class="text-white font-display font-bold">DETAILS</div>
+            </div>
+
+            <!-- Product Images Carousel -->
+            <div class="w-full h-[65vh] bg-neutral-800 relative">
+                <img id="p-image" src="" class="w-full h-full object-cover" alt="Product Detail">
+                <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                    <div class="w-2 h-2 bg-white rounded-full"></div>
+                    <div class="w-2 h-2 bg-white/50 rounded-full"></div>
+                    <div class="w-2 h-2 bg-white/50 rounded-full"></div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="px-4 pt-6 pb-32">
+                <div class="flex justify-between items-start mb-2">
+                    <h1 id="p-title" class="text-3xl font-display font-black uppercase leading-tight text-white"></h1>
+                    <div class="flex flex-col items-end">
+                        <span id="p-price" class="text-2xl font-display font-bold text-neon-lime"></span>
+                    </div>
+                </div>
+
+                <!-- Klarna / Afterpay Integration -->
+                <div class="flex items-center gap-2 border-b border-neutral-800 pb-6 mb-6">
+                    <span class="bg-pink-200 text-pink-900 text-[10px] font-bold px-2 py-0.5 rounded">Klarna.</span>
+                    <p class="text-neutral-400 text-xs">4 interest-free payments of <span id="p-installment" class="text-white font-bold"></span>.</p>
+                </div>
+
+                <!-- Size Selector -->
+                <div class="mb-6">
+                    <div class="flex justify-between mb-2">
+                        <span class="text-sm font-bold uppercase text-neutral-300">Select Size</span>
+                        <span class="text-xs text-neutral-500 underline">Size Guide</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-2">
+                        <button class="h-10 border border-neutral-700 hover:bg-white hover:text-black hover:border-white font-bold text-sm transition flex items-center justify-center">XS</button>
+                        <button class="h-10 border border-neutral-700 bg-white text-black font-bold text-sm transition flex items-center justify-center">S</button>
+                        <button class="h-10 border border-neutral-700 hover:bg-white hover:text-black hover:border-white font-bold text-sm transition flex items-center justify-center">M</button>
+                        <button class="h-10 border border-neutral-700 hover:bg-white hover:text-black hover:border-white font-bold text-sm transition flex items-center justify-center">L</button>
+                        <button class="h-10 border border-neutral-700 hover:bg-white hover:text-black hover:border-white font-bold text-sm transition flex items-center justify-center">XL</button>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="mb-8">
+                    <p id="p-desc" class="text-neutral-400 leading-relaxed text-sm font-light"></p>
+                </div>
+
+                <!-- Accordions -->
+                <div class="space-y-4">
+                    <div class="border-t border-neutral-800 pt-4">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold uppercase text-sm">Materials & Care</span>
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="border-t border-neutral-800 pt-4">
+                        <div class="flex justify-between items-center">
+                            <span class="font-bold uppercase text-sm">Shipping & Returns</span>
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Mobile Footer -->
+            <div class="fixed bottom-0 left-0 w-full bg-void-black border-t border-neutral-800 p-4 z-50 pb-8 safe-area-bottom">
+                <div class="flex gap-3">
+                    <button class="w-14 h-14 border border-neutral-700 flex items-center justify-center hover:border-white transition">
+                        <i class="fa-regular fa-heart text-xl text-white"></i>
+                    </button>
+                    <button onclick="addToCartFromPage()" class="flex-1 bg-neon-lime text-black font-display font-black uppercase text-xl hover:bg-white transition-colors flex items-center justify-center gap-2">
+                        <span>Add To Cart</span>
+                        <i class="fa-solid fa-arrow-right -rotate-45"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Data & Logic -->
+    <script>
+        // Mock Data
+        const products = [
+            {
+                id: 1,
+                name: "Cyber Cargo V2",
+                price: 85,
+                image: "https://images.unsplash.com/photo-1611818874541-5785c9b0e9a9?q=80&w=1000&auto=format&fit=crop",
+                desc: "Oversized fit heavyweight cotton cargo pants with tactical strapping and neon accent stitching. The ultimate urban utility wear."
+            },
+            {
+                id: 2,
+                name: "Acid Wash Hoodie",
+                price: 110,
+                image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1000&auto=format&fit=crop",
+                desc: "Distressed, heavyweight french terry hoodie featuring our signature acid wash treatment and puff-print back graphic."
+            },
+            {
+                id: 3,
+                name: "Reflective Puffer",
+                price: 150,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1000&auto=format&fit=crop",
+                desc: "Fully reflective cropped puffer jacket. High collar, water-resistant shell. Shine bright when the flash hits."
+            },
+            {
+                id: 4,
+                name: "Glitch Knit Top",
+                price: 55,
+                image: "https://images.unsplash.com/photo-1503341455253-b2e72333dbdb?q=80&w=1000&auto=format&fit=crop",
+                desc: "Engineered knit top with distorted weave patterns. Tight fit, extended sleeves with thumbholes."
+            },
+            {
+                id: 5,
+                name: "Utility Vest",
+                price: 75,
+                image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop",
+                desc: "Multi-pocket utility vest in ballistic nylon. Layer it over hoodies or tees for the complete techwear look."
+            },
+            {
+                id: 6,
+                name: "Neon Beanie",
+                price: 30,
+                image: "https://images.unsplash.com/photo-1576871337632-b9aef4c17ab9?q=80&w=1000&auto=format&fit=crop",
+                desc: "Acrylic chunky knit beanie in our signature electric lime colorway. Woven logo patch on cuff."
+            }
+        ];
+
+        let cartCount = 0;
+        let currentProduct = null;
+
+        // DOM Elements
+        const grid = document.getElementById('product-grid');
+        const homeView = document.getElementById('view-home');
+        const productView = document.getElementById('view-product');
+        
+        // Render Products
+        function renderProducts() {
+            grid.innerHTML = products.map(p => `
+                <div onclick="openProduct(${p.id})" class="group cursor-pointer">
+                    <div class="relative aspect-[3/4] overflow-hidden bg-neutral-800 mb-3 border border-transparent hover:border-neon-lime transition-all duration-300">
+                        <img src="${p.image}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${p.name}">
+                        <div class="absolute top-2 left-2 bg-neon-lime text-black text-[10px] font-bold px-2 py-1 uppercase opacity-0 group-hover:opacity-100 transition">
+                            Quick View
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="font-bold uppercase text-sm text-white group-hover:text-neon-lime transition glitch-hover">${p.name}</h3>
+                            <p class="text-neutral-500 text-sm">$${p.price}</p>
+                        </div>
+                        <button class="w-8 h-8 bg-neutral-800 text-white flex items-center justify-center hover:bg-neon-lime hover:text-black transition rounded-sm">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // View Logic
+        function openProduct(id) {
+            const p = products.find(item => item.id === id);
+            currentProduct = p;
+            
+            // Populate Data
+            document.getElementById('p-image').src = p.image;
+            document.getElementById('p-title').innerText = p.name;
+            document.getElementById('p-price').innerText = `$${p.price}`;
+            document.getElementById('p-desc').innerText = p.desc;
+            
+            // Calculate installment (Klarna logic mock)
+            const installment = (p.price / 4).toFixed(2);
+            document.getElementById('p-installment').innerText = `$${installment}`;
+
+            // Show View
+            productView.classList.remove('translate-x-full');
+            document.body.style.overflow = 'hidden'; // Prevent background scroll
+        }
+
+        function closeProduct() {
+            productView.classList.add('translate-x-full');
+            document.body.style.overflow = '';
+        }
+
+        function addToCartFromPage() {
+            cartCount++;
+            updateCart();
+            
+            // Visual Feedback
+            const btn = document.querySelector('#view-product button.bg-neon-lime');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span>ADDED!</span> <i class="fa-solid fa-check"></i>';
+            btn.classList.remove('bg-neon-lime', 'text-black');
+            btn.classList.add('bg-neon-pink', 'text-white');
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.classList.add('bg-neon-lime', 'text-black');
+                btn.classList.remove('bg-neon-pink', 'text-white');
+                closeProduct();
+            }, 1000);
+        }
+
+        function updateCart() {
+            const badge = document.getElementById('cart-count');
+            badge.innerText = cartCount;
+            badge.classList.remove('hidden');
+        }
+
+        function scrollToProducts() {
+            document.getElementById('products').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function toggleCart() {
+           // Simple mock alert for cart interaction
+           if(cartCount === 0) {
+               alert("Your cart is empty. Go shop the drop!");
+           } else {
+               alert(`You have ${cartCount} items in your cart.`);
+           }
+        }
+
+        // Initialize
+        renderProducts();
+
+    </script>
+</body>
+</html>
